@@ -1,0 +1,60 @@
+/* Recorrido de la portada. Sin JavaScript, con movimiento reducido o con
+   data-mode="static" no hay recorrido: la portada mide una sola pantalla. */
+.track {
+  --travel: 0px;
+}
+.track::after {
+  content: "";
+  display: block;
+  height: var(--travel);
+}
+.pinned {
+  position: sticky;
+  top: var(--spacing-header);
+  overflow: clip;
+}
+
+/* Se desvanece con opacity: sigue en su lugar y disponible para lectores de pantalla. */
+.text {
+  opacity: var(--hero-text, 1);
+}
+
+.cell {
+  container-type: size;
+}
+
+/* Cuadrado que contiene la imagen. Los divisores son la parte del cuadrado que
+   ocupa la hamburguesa: 64 % del alto armada, 90 % separada y 74 % del ancho. */
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqh / 0.64, 100cqw / 0.74);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* La misma condición está en ANIMATED_QUERY (hero-scroll.tsx). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .track[data-mode="animated"] {
+    --travel: 200svh;
+  }
+  .track[data-mode="animated"] .stage {
+    width: min(100cqh / 0.9, 100cqw / 0.74);
+    will-change: transform;
+  }
+
+  @media (min-width: 64rem) {
+    .track[data-mode="animated"] {
+      --travel: 250svh;
+    }
+  }
+}

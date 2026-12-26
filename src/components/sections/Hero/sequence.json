@@ -1,0 +1,10 @@
+{
+  "celular": {
+    "frames": 60,
+    "size": 640
+  },
+  "escritorio": {
+    "frames": 96,
+    "size": 720
+  }
+}

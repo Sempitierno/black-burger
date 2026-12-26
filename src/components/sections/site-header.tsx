@@ -12,7 +12,8 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b-2 border-line">
+    // En la portada queda fijo: acompaña el recorrido sin dejar un hueco arriba.
+    <header className="border-b-2 border-line bg-canvas in-[:has([data-hero])]:sticky in-[:has([data-hero])]:top-0 in-[:has([data-hero])]:z-20">
       <Container className="flex flex-wrap items-center justify-between gap-x-2 py-3">
         <Link href="/" className="flex min-h-touch items-center gap-2">
           <Logo width={44} alt="" />

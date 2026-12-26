@@ -18,6 +18,7 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 - `src/data`: carta de ejemplo
 - `src/lib`: utilidades y acceso a la carta, con sus pruebas `*.test.ts`
 - `src/types`: tipos
+- `scripts`: procesos que se ejecutan a mano
 - `public/media`: solo archivos optimizados para la web
 - `material/{marca,carta,flow}`: originales del usuario, fuera de Git. No modificar ni borrar.
 
@@ -27,6 +28,7 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 - `npm test`: pruebas
 - `npm run build`: compilación, incluye revisión de tipos
 - `npm start`: sirve la compilación
+- `npm run hero:frames`: regenera la secuencia de la portada desde `material/flow`
 
 ## Reglas
 - Diseñar primero para celular (360 px).
@@ -54,7 +56,12 @@ Concepto: blanco y negro cortados a cuchillo; el único color del sitio es la co
 - **Tarjeta sin foto:** `ProductCard` es tipográfica. No usar imágenes de relleno. La versión con foto se diseña cuando existan las fotos.
 - **`OpenStatus`:** calcula el estado solo en el navegador y lo actualiza cada 15 segundos. El HTML estático dice "Revisando horario". Indica que el horario es referencial mientras `detailsConfirmed` sea `false`.
 - **Logo:** usar siempre `Logo` (máximo 220 px), sin redibujar, recortar ni recolorear. Para reemplazarlo: cambiar ruta y medidas en `business.ts`, y regenerar `src/app/icon.png` y `src/app/apple-icon.png`.
-- **Portada:** `src/components/sections/Hero`. Ocupa una pantalla (`min-h-hero`) y a 360 x 640 px los botones se ven sin scroll. La hamburguesa tiene su propia celda: el texto nunca la tapa. Su imagen sale de `material/flow/burger-armada.jpg`, recortada y con el fondo llevado a `#000000`.
+- **Portada:** `src/components/sections/Hero`. La hamburguesa se arma con el scroll, en un canvas fijo durante 2 pantallas en celular y 2,5 en escritorio.
+  - Los momentos (textos, tamaño, secuencia, cierre) se definen en `timeline.ts`. No se altera la velocidad del scroll.
+  - Los cuadros salen de `material/flow` con `npm run hero:frames` (requiere ffmpeg). No editar a mano `public/media/portada` ni `sequence.json`. Límites: celular 60 cuadros y 2,5 MB; escritorio 100 cuadros y 6 MB.
+  - Queda fija, con la foto armada, si hay movimiento reducido, ahorro de datos, error de carga, no hay JavaScript o el contenido no cabe en la pantalla. Todo cambio debe probarse también en ese modo.
+  - Título y botones siempre visibles. Si la hamburguesa separada no cabe, la frase y `OpenStatus` se ocultan solo con `opacity`, para seguir disponibles en lectores de pantalla.
+  - En `/` el encabezado queda fijo.
 
 ## Etapas
 1. Base (hecha)

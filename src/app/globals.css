@@ -22,7 +22,7 @@
   --text-hero: clamp(3.5rem, min(25vw, 12.5svh), 9rem);
   --text-hero--line-height: 0.8;
   --text-hero--font-weight: 900;
-  --text-hero-wide: clamp(5rem, min(14vw, 20svh), 13rem);
+  --text-hero-wide: clamp(5rem, min(14vw, 28svh - 4.3rem), 13rem);
   --text-hero-wide--line-height: 0.8;
   --text-hero-wide--font-weight: 900;
   --text-display: clamp(3.5rem, 2.5rem + 4vw, 6rem);
