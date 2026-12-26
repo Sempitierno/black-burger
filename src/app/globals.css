@@ -1,11 +1,79 @@
 @import "tailwindcss";
 
-/* Base neutra. La identidad visual se define en la etapa 2. */
+/*
+ * Sistema visual Filo. Única fuente de colores, tipografías, tamaños y formas.
+ * Se anulan los colores, radios y sombras de Tailwind para que nadie use
+ * valores fuera del sistema: bg-red-500, rounded-lg o shadow-md no existen.
+ */
+@theme {
+  --color-*: initial;
+  --color-canvas: #000000; /* negro del logo: fondo, y texto sobre blanco */
+  --color-surface: #1c1c1c; /* tarjetas */
+  --color-line: #4a4a4a; /* separadores y deshabilitado */
+  --color-muted: #b8b8b8; /* texto secundario */
+  --color-ink-soft: #dedede; /* hover del botón principal */
+  --color-ink: #ffffff; /* blanco del logo: texto y botón principal */
+
+  /* Esquinas rectas y sin sombras: la profundidad la da el corte. */
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --text-display: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --text-display--line-height: 0.86;
+  --text-display--font-weight: 900;
+  --text-title: clamp(2.5rem, 2.2rem + 1.2vw, 3.25rem);
+  --text-title--line-height: 0.95;
+  --text-title--font-weight: 900;
+  --text-card: 2.25rem;
+  --text-card--line-height: 0.95;
+  --text-card--font-weight: 800;
+  --text-price: 2.5rem;
+  --text-price--line-height: 0.9;
+  --text-price--font-weight: 900;
+  --text-label: 1.1875rem;
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 700;
+
+  --spacing-gutter: 1rem;
+  --spacing-section: 3.5rem;
+  --spacing-touch: 2.75rem; /* 44 px, área táctil mínima */
+  --container-content: 72rem;
+}
+
+@theme inline {
+  --font-title: var(--font-sofia-condensed), sans-serif;
+  --font-sans: var(--font-sofia), sans-serif;
+}
+
 :root {
   color-scheme: dark;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Corte 3:4, es decir 37°, el ángulo de los cuchillos del logo.
+   Aplicar solo a fondos (::before), nunca a un elemento con texto o fotos. */
+@utility cut-corner {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 1.125rem),
+    calc(100% - 1.5rem) 100%,
+    0 100%
+  );
+}
+@utility cut-corner-lg {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 3rem),
+    calc(100% - 4rem) 100%,
+    0 100%
+  );
+}
+@utility cut-piece {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }

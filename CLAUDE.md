@@ -1,7 +1,7 @@
 # Demo web de Black Burger
 
 ## Objetivo
-Propuesta de diseño web no oficial para Black Burger. Público: clientes locales, sobre todo desde el celular. Estilo futuro: oscuro y urbano.
+Propuesta de diseño web no oficial para Black Burger. Público: clientes locales, sobre todo desde el celular. Estilo: oscuro y urbano (dirección Filo).
 
 ## Tecnología
 Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest (pruebas, solo desarrollo). Backend sin definir: no instalar nada relacionado.
@@ -11,7 +11,7 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 `cacheComponents` está activo en `next.config.ts`: leer la hora actual (`isOpenNow()`) o datos sin caché en un componente de servidor exige `<Suspense>` o hacerlo en el cliente.
 
 ## Estructura
-- `src/app`: rutas (`/`, `/carta`, `/contacto`)
+- `src/app`: rutas (`/`, `/carta`, `/contacto`) y `/estilos`, la guía visual
 - `src/components/ui`: componentes reutilizables
 - `src/components/sections`: secciones, encabezado y pie
 - `src/config/business.ts`: única fuente de datos del negocio
@@ -42,9 +42,21 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 - Imágenes y videos los genera el usuario en Google Flow.
 - No avanzar de etapa sin aprobación del usuario.
 
+## Identidad visual: Filo
+Concepto: blanco y negro cortados a cuchillo; el único color del sitio es la comida. Muestra viva en `/estilos`.
+
+- **Variables:** todo se define en `src/app/globals.css`. Los colores, radios y sombras por defecto de Tailwind están anulados: usar solo `canvas`, `surface`, `line`, `muted`, `ink-soft` e `ink`. Sin color de acento, sombras ni esquinas redondeadas.
+- **Calidez:** viene de fotos con luz cálida sobre negro puro y de textos cercanos, de tú y en español de Chile.
+- **Tipografía:** `font-title` (Sofia Sans Extra Condensed) solo en títulos, precios y etiquetas. Lo demás en Sofia Sans, de 16 px o más.
+- **Corte a 37° (3:4):** es el ángulo de los cuchillos del logo. Solo en separadores (`CutDivider`), botón principal y tarjeta destacada (`featured`). Se aplica a fondos, nunca a texto ni comida.
+- **Botones:** un solo `primary` por pantalla; el resto, `secondary`.
+- **Tarjeta sin foto:** `ProductCard` es tipográfica. No usar imágenes de relleno. La versión con foto se diseña cuando existan las fotos.
+- **`OpenStatus`:** calcula el estado solo en el navegador y lo actualiza cada 15 segundos. El HTML estático dice "Revisando horario". Indica que el horario es referencial mientras `detailsConfirmed` sea `false`.
+- **Logo:** usar siempre `Logo` (máximo 220 px), sin redibujar, recortar ni recolorear. Para reemplazarlo: cambiar ruta y medidas en `business.ts`, y regenerar `src/app/icon.png` y `src/app/apple-icon.png`.
+
 ## Etapas
 1. Base (hecha)
-2. Identidad visual
+2. Identidad visual (hecha)
 3. Portada
 4. Inicio
 5. Carta

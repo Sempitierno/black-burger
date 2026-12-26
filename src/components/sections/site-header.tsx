@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Container } from "@/components/ui/container";
+import { Logo } from "@/components/ui/logo";
+import { NavLink } from "@/components/ui/nav-link";
 import { business } from "@/config/business";
 
 const links = [
@@ -9,21 +12,22 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-neutral-800">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
-        <p className="font-bold">{business.name}</p>
+    <header className="border-b-2 border-line">
+      <Container className="flex flex-wrap items-center justify-between gap-x-2 py-3">
+        <Link href="/" className="flex min-h-touch items-center gap-2">
+          <Logo width={44} alt="" />
+          <span className="font-title text-2xl leading-none font-black">{business.name}</span>
+        </Link>
         <nav aria-label="Principal">
-          <ul className="flex gap-4">
+          <ul className="flex gap-1 md:gap-6">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="inline-block py-3 hover:underline">
-                  {link.label}
-                </Link>
+                <NavLink href={link.href}>{link.label}</NavLink>
               </li>
             ))}
           </ul>
         </nav>
-      </div>
+      </Container>
     </header>
   );
 }

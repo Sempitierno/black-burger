@@ -1,22 +1,22 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { SectionTitle } from "@/components/ui/section-title";
 import { business } from "@/config/business";
 
+// Provisional: la portada y el inicio se diseñan en las etapas 3 y 4.
 export default function HomePage() {
   return (
     <>
-      <h1 className="text-3xl font-bold">{business.name}</h1>
-      <p className="mt-2 text-neutral-300">Hamburguesería en {business.city}.</p>
+      <SectionTitle as="h1">{business.name}</SectionTitle>
+      <p className="mt-4 text-lg text-muted">Hamburguesería en {business.city}.</p>
 
-      <h2 className="mt-8 text-xl font-semibold">Modalidades</h2>
-      <ul className="mt-2 list-disc pl-5">
+      <h2 className="mt-10 font-title text-card">Modalidades</h2>
+      <ul className="mt-3 mb-8 list-disc pl-5 text-lg">
         {business.orderModes.map((mode) => (
           <li key={mode.id}>{mode.label}</li>
         ))}
       </ul>
 
-      <Link href="/carta" className="mt-6 inline-block py-3 underline underline-offset-4">
-        Ver la carta
-      </Link>
+      <Button href="/carta">Ver la carta</Button>
     </>
   );
 }

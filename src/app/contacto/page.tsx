@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ContactDetails } from "@/components/sections/contact-details";
+import { SectionTitle } from "@/components/ui/section-title";
 
 export const metadata: Metadata = { title: "Contacto" };
 
 export default function ContactPage() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Contacto</h1>
+      <SectionTitle as="h1">Contacto</SectionTitle>
       <ContactDetails />
     </>
   );

@@ -7,6 +7,9 @@ export const business = {
   country: "Chile",
   timeZone: "America/Santiago",
 
+  // TODO: reemplazar por el logo original (SVG, AI o PDF). Este archivo mide solo 447 px.
+  logo: { src: "/media/logo-black-burger.webp", width: 447, height: 447 },
+
   // TODO: confirmar dirección.
   streetAddress: "Luis Brown 64",
 

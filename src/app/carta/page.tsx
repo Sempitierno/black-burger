@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MenuList } from "@/components/sections/menu-list";
+import { SectionTitle } from "@/components/ui/section-title";
 import { getCategories, getProducts } from "@/lib/menu";
 
 export const metadata: Metadata = { title: "Carta" };
@@ -9,9 +10,9 @@ export default async function MenuPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Carta</h1>
+      <SectionTitle as="h1">Carta</SectionTitle>
       {products.some((product) => product.isExample) && (
-        <p className="mt-2 text-neutral-300">
+        <p className="mt-4 text-lg text-muted">
           Productos y precios de ejemplo. No corresponden a la carta real.
         </p>
       )}
