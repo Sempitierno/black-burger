@@ -18,6 +18,13 @@
   --radius-*: initial;
   --shadow-*: initial;
 
+  /* Portada: crece con el ancho, pero también cabe en pantallas bajas. */
+  --text-hero: clamp(3.5rem, min(25vw, 12.5svh), 9rem);
+  --text-hero--line-height: 0.8;
+  --text-hero--font-weight: 900;
+  --text-hero-wide: clamp(5rem, min(14vw, 20svh), 13rem);
+  --text-hero-wide--line-height: 0.8;
+  --text-hero-wide--font-weight: 900;
   --text-display: clamp(3.5rem, 2.5rem + 4vw, 6rem);
   --text-display--line-height: 0.86;
   --text-display--font-weight: 900;
@@ -37,6 +44,8 @@
   --spacing-gutter: 1rem;
   --spacing-section: 3.5rem;
   --spacing-touch: 2.75rem; /* 44 px, área táctil mínima */
+  --spacing-header: 4.375rem; /* alto del encabezado */
+  --spacing-hero: calc(100svh - var(--spacing-header));
   --container-content: 72rem;
 }
 

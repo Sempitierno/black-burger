@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { OpenStatus, OpenStatusView } from "@/components/ui/open-status";
 import { ProductCard } from "@/components/ui/product-card";
+import { Container } from "@/components/ui/container";
 import { SectionTitle } from "@/components/ui/section-title";
 import { getProducts } from "@/lib/menu";
 
@@ -33,7 +34,7 @@ export default async function StyleGuidePage() {
   const products = await getProducts();
 
   return (
-    <>
+    <Container className="pt-10 md:pt-16">
       <SectionTitle as="h1">Filo, guía de estilo</SectionTitle>
       <p className="mt-4 max-w-prose text-lg text-muted">
         Blanco y negro cortados a cuchillo. El único color del sitio es la comida.
@@ -154,6 +155,6 @@ export default async function StyleGuidePage() {
           </div>
         </dl>
       </Section>
-    </>
+    </Container>
   );
 }

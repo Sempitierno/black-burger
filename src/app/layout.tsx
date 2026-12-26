@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
-import { Container } from "@/components/ui/container";
 import { business } from "@/config/business";
 import { fontVariables } from "./fonts";
 import "./globals.css";
@@ -27,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SiteHeader />
         <main id="contenido" tabIndex={-1} className="flex-1 outline-none">
-          <Container className="pt-10 md:pt-16">{children}</Container>
+          {children}
         </main>
         <SiteFooter />
       </body>

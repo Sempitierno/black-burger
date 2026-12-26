@@ -41,3 +41,12 @@ export interface OpeningHours {
   /** Hora local "HH:mm". Si es menor o igual que `opens`, cierra al día siguiente. */
   closes: string;
 }
+
+/** Reemplaza por completo el horario habitual de ese día. */
+export type SpecialDate = {
+  /** Fecha local "AAAA-MM-DD". */
+  date: string;
+} & (
+  | { closed: true }
+  | { closed?: false; opens: OpeningHours["opens"]; closes: OpeningHours["closes"] }
+);

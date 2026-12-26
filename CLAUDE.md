@@ -32,6 +32,7 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 - Diseñar primero para celular (360 px).
 - HTML semántico y accesibilidad WCAG AA.
 - Textos en español de Chile. Precios enteros en CLP, mostrados con `formatCLP`.
+- Feriados y horarios excepcionales van en `specialDates` de `business.ts`. No inventar fechas.
 - Zona horaria del negocio: usar `isOpenNow`, nunca la hora local del dispositivo.
 - No repetir datos del negocio fuera de `business.ts`. Los `TODO` de ese archivo están por confirmar.
 - No inventar reseñas, precios reales ni datos del negocio. Los productos ficticios llevan `isExample: true`.
@@ -39,7 +40,7 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 - Mantener noindex en todo el sitio y el aviso "Propuesta de diseño, sitio no oficial".
 - El repositorio es público: no incluir estrategia comercial, datos privados, claves ni archivos de material/. Debe pasar a privado antes de comenzar el backend.
 - No agregar dependencias sin explicar por qué.
-- Imágenes y videos los genera el usuario en Google Flow.
+- Imágenes y videos los genera el usuario en Google Flow. No se usan como fotos de productos.
 - No avanzar de etapa sin aprobación del usuario.
 
 ## Identidad visual: Filo
@@ -53,6 +54,7 @@ Concepto: blanco y negro cortados a cuchillo; el único color del sitio es la co
 - **Tarjeta sin foto:** `ProductCard` es tipográfica. No usar imágenes de relleno. La versión con foto se diseña cuando existan las fotos.
 - **`OpenStatus`:** calcula el estado solo en el navegador y lo actualiza cada 15 segundos. El HTML estático dice "Revisando horario". Indica que el horario es referencial mientras `detailsConfirmed` sea `false`.
 - **Logo:** usar siempre `Logo` (máximo 220 px), sin redibujar, recortar ni recolorear. Para reemplazarlo: cambiar ruta y medidas en `business.ts`, y regenerar `src/app/icon.png` y `src/app/apple-icon.png`.
+- **Portada:** `src/components/sections/Hero`. Ocupa una pantalla (`min-h-hero`) y a 360 x 640 px los botones se ven sin scroll. La hamburguesa tiene su propia celda: el texto nunca la tapa. Su imagen sale de `material/flow/burger-armada.jpg`, recortada y con el fondo llevado a `#000000`.
 
 ## Etapas
 1. Base (hecha)

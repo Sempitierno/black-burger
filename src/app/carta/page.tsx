@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MenuList } from "@/components/sections/menu-list";
+import { Container } from "@/components/ui/container";
 import { SectionTitle } from "@/components/ui/section-title";
 import { getCategories, getProducts } from "@/lib/menu";
 
@@ -9,7 +10,7 @@ export default async function MenuPage() {
   const [categories, products] = await Promise.all([getCategories(), getProducts()]);
 
   return (
-    <>
+    <Container className="pt-10 md:pt-16">
       <SectionTitle as="h1">Carta</SectionTitle>
       {products.some((product) => product.isExample) && (
         <p className="mt-4 text-lg text-muted">
@@ -17,6 +18,6 @@ export default async function MenuPage() {
         </p>
       )}
       <MenuList categories={categories} products={products} />
-    </>
+    </Container>
   );
 }

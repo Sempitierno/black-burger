@@ -1,4 +1,4 @@
-import type { OpeningHours, OrderMode } from "@/types";
+import type { OpeningHours, OrderMode, SpecialDate } from "@/types";
 
 /** Única fuente de datos del negocio. No repetir estos valores en otros archivos. */
 export const business = {
@@ -27,6 +27,11 @@ export const business = {
       closes: "23:30",
     },
   ] satisfies OpeningHours[] as OpeningHours[],
+
+  // Feriados y excepciones, por confirmar con el local. Formatos:
+  //   { date: "AAAA-MM-DD", closed: true }
+  //   { date: "AAAA-MM-DD", opens: "HH:mm", closes: "HH:mm" }
+  specialDates: [] as SpecialDate[],
 
   orderModes: [
     { id: "delivery", label: "Delivery" },
