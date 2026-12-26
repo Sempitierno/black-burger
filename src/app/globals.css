@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Base neutra. La identidad visual se define en la etapa 2. */
+:root {
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
