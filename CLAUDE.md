@@ -1,7 +1,7 @@
 # Demo web de Black Burger
 
 ## Objetivo
-Demo para convencer al dueño de Black Burger, hamburguesería local chilena, de contratar el proyecto. Aún no es cliente. Público: clientes locales, sobre todo desde el celular. Estilo futuro: oscuro y urbano.
+Propuesta de diseño web no oficial para Black Burger. Público: clientes locales, sobre todo desde el celular. Estilo futuro: oscuro y urbano.
 
 ## Tecnología
 Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest (pruebas, solo desarrollo). Backend sin definir: no instalar nada relacionado.
@@ -37,6 +37,7 @@ Next.js (App Router), React, TypeScript estricto, Tailwind CSS, ESLint y Vitest 
 - No inventar reseñas, precios reales ni datos del negocio. Los productos ficticios llevan `isExample: true`.
 - Los componentes obtienen la carta solo mediante `src/lib/menu.ts`.
 - Mantener noindex en todo el sitio y el aviso "Propuesta de diseño, sitio no oficial".
+- El repositorio es público: no incluir estrategia comercial, datos privados, claves ni archivos de material/. Debe pasar a privado antes de comenzar el backend.
 - No agregar dependencias sin explicar por qué.
 - Imágenes y videos los genera el usuario en Google Flow.
 - No avanzar de etapa sin aprobación del usuario.

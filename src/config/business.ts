@@ -7,15 +7,15 @@ export const business = {
   country: "Chile",
   timeZone: "America/Santiago",
 
-  // TODO: confirmar dirección con el dueño.
+  // TODO: confirmar dirección.
   streetAddress: "Luis Brown 64",
 
-  // TODO: confirmar teléfono con el dueño.
+  // TODO: confirmar teléfono.
   phone: "+56 9 9757 9700",
   // TODO: confirmar si el teléfono es WhatsApp. No enlazar a WhatsApp mientras sea null.
   phoneIsWhatsApp: null as boolean | null,
 
-  // TODO: confirmar horario con el dueño.
+  // TODO: confirmar horario.
   openingHours: [
     {
       label: "Miércoles a domingo",
